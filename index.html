@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boon Kar — Audio Specialist</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --surface2: #1f1f1f;
+      --border: #2a2a2a;
+      --accent: #7c5cfc;
+      --accent2: #a78bfa;
+      --text: #e8e8e8;
+      --muted: #888;
+      --success: #34d399;
+      --error: #f87171;
+      --warning: #fbbf24;
+      --radius: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 clamp(1rem, 5vw, 3rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent2);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 80px clamp(1.5rem, 6vw, 6rem) 4rem;
+    }
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+      max-width: 900px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .avatar-wrap {
+      flex-shrink: 0;
+      position: relative;
+    }
+    .avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      z-index: 0;
+    }
+    .avatar {
+      width: clamp(120px, 25vw, 180px);
+      height: clamp(120px, 25vw, 180px);
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 1;
+      border: 3px solid var(--bg);
+    }
+    .hero-text { flex: 1; min-width: 220px; }
+    .tag {
+      display: inline-block;
+      background: rgba(124,92,252,0.15);
+      color: var(--accent2);
+      border: 1px solid rgba(124,92,252,0.3);
+      border-radius: 99px;
+      padding: 3px 12px;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .hero-text h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fff 40%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-text p {
+      color: var(--muted);
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      max-width: 480px;
+      margin-bottom: 1.8rem;
+    }
+    .btn-group { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 99px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all .2s;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #6647e0; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); }
+
+    /* ── Stats strip ── */
+    .stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent2);
+      display: block;
+      letter-spacing: -0.03em;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── Section shared ── */
+    section { padding: 5rem clamp(1.5rem, 6vw, 6rem); }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Brands grid ── */
+    .brands {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+    .brand-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1rem;
+      text-align: center;
+      transition: border-color .2s, transform .2s;
+    }
+    .brand-card:hover { border-color: var(--accent2); transform: translateY(-2px); }
+    .brand-icon { font-size: 2rem; margin-bottom: 0.4rem; display: block; }
+    .brand-name { font-size: 0.85rem; font-weight: 600; }
+    .brand-desc { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ── Why section ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+    .why-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .why-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+    .why-card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+    .why-card p { font-size: 0.85rem; color: var(--muted); }
+
+    /* ── GAME SECTION ── */
+    #game {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .game-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .game-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .game-header p { color: var(--muted); font-size: 0.95rem; }
+
+    /* scoreboard */
+    .scoreboard {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .score-item {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1.5rem;
+      text-align: center;
+      min-width: 90px;
+    }
+    .score-val {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent2);
+      display: block;
+      letter-spacing: -0.03em;
+    }
+    .score-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* word card */
+    .word-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .scrambled-word {
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      color: var(--accent2);
+      margin-bottom: 0.5rem;
+      word-break: break-all;
+    }
+    .word-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      min-height: 1.4em;
+    }
+    .hint-text {
+      color: var(--warning);
+      font-style: italic;
+    }
+
+    /* input area */
+    .input-area {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    #game-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface2);
+      border: 2px solid var(--border);
+      border-radius: 99px;
+      padding: 12px 20px;
+      font-size: 1.05rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s;
+      text-align: center;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    #game-input:focus { border-color: var(--accent); }
+    #game-input.correct { border-color: var(--success); background: rgba(52,211,153,0.08); }
+    #game-input.wrong { border-color: var(--error); background: rgba(248,113,113,0.08); }
+
+    /* game buttons */
+    .game-btns {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .game-btns button {
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all .15s;
+      font-family: inherit;
+    }
+    .game-btns button:active { transform: scale(0.96); }
+    #btn-submit {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 28px;
+    }
+    #btn-submit:hover { background: #6647e0; }
+    #btn-hint {
+      background: rgba(251,191,36,0.12);
+      color: var(--warning);
+      border: 1px solid rgba(251,191,36,0.3);
+    }
+    #btn-hint:hover { background: rgba(251,191,36,0.22); }
+    #btn-next {
+      background: rgba(52,211,153,0.12);
+      color: var(--success);
+      border: 1px solid rgba(52,211,153,0.3);
+    }
+    #btn-next:hover { background: rgba(52,211,153,0.22); }
+    #btn-scramble {
+      background: var(--surface2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    #btn-scramble:hover { color: var(--text); border-color: var(--accent2); }
+
+    /* feedback message */
+    #feedback {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 600;
+      min-height: 2em;
+      padding: 0.5rem;
+      border-radius: 8px;
+      transition: all .2s;
+    }
+    #feedback.correct { color: var(--success); background: rgba(52,211,153,0.08); }
+    #feedback.wrong { color: var(--error); background: rgba(248,113,113,0.08); }
+    #feedback.hint { color: var(--warning); }
+
+    /* progress bar */
+    .progress-wrap {
+      height: 4px;
+      background: var(--border);
+      border-radius: 99px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 99px;
+      transition: width .4s ease;
+    }
+
+    /* game over screen */
+    .game-over {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .game-over .big-score {
+      font-size: 5rem;
+      font-weight: 900;
+      color: var(--accent2);
+      line-height: 1;
+      margin: 1rem 0;
+      letter-spacing: -0.04em;
+    }
+    .game-over p { color: var(--muted); margin-bottom: 1.5rem; }
+    #btn-restart {
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 32px;
+      border-radius: 99px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all .2s;
+    }
+    #btn-restart:hover { background: #6647e0; transform: translateY(-1px); }
+
+    /* ── Contact ── */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(124,92,252,0.1), rgba(167,139,250,0.05));
+      border: 1px solid rgba(124,92,252,0.3);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      text-align: center;
+    }
+    .contact-card p { color: var(--muted); margin-bottom: 1.5rem; }
+    .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 10px 20px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: all .2s;
+    }
+    .contact-link:hover { border-color: var(--accent2); color: var(--accent2); }
+
+    /* ── Footer ── */
+    footer {
+      padding: 2rem clamp(1.5rem, 6vw, 6rem);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    footer span { font-size: 0.8rem; color: var(--muted); }
+
+    /* ── Mobile tweaks ── */
+    @media (max-width: 600px) {
+      .hero-inner { flex-direction: column; text-align: center; }
+      .hero-text p { margin: 0 auto 1.5rem; }
+      .btn-group { justify-content: center; }
+      .stats { justify-content: center; }
+      .nav-links { display: none; }
+      .input-area { flex-direction: column; }
+      #game-input { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">BK Audio</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#game">Game</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-inner">
+    <div class="avatar-wrap">
+      <img class="avatar" src="me.jpeg" alt="Boon Kar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+      <div style="display:none;width:clamp(120px,25vw,180px);height:clamp(120px,25vw,180px);border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));align-items:center;justify-content:center;font-size:3rem;position:relative;z-index:1;">🎧</div>
+    </div>
+    <div class="hero-text">
+      <span class="tag">Audio Specialist</span>
+      <h1>Hi, I'm Boon Kar.</h1>
+      <p>I help people find their perfect sound. With a passion for premium audio, I specialize in curating top-tier headphones — from studio monitors to everyday everyday listening gear — so you can hear every detail the way the artist intended.</p>
+      <div class="btn-group">
+        <a href="#brands" class="btn btn-primary">Browse My Range</a>
+        <a href="#game" class="btn btn-outline">Play the Game 🎮</a>
+      </div>
+      <div class="stats">
+        <div class="stat-item"><span class="stat-num">200+</span><span class="stat-label">Models in Stock</span></div>
+        <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">Top Brands</span></div>
+        <div class="stat-item"><span class="stat-num">★ 4.9</span><span class="stat-label">Customer Rating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="section-inner">
+    <div class="section-label">What I Carry</div>
+    <h2>Top Headphone Brands</h2>
+    <div class="brands">
+      <div class="brand-card"><span class="brand-icon">🎧</span><div class="brand-name">Sony</div><div class="brand-desc">Noise cancelling kings</div></div>
+      <div class="brand-card"><span class="brand-icon">🎧</span><div class="brand-name">Bose</div><div class="brand-desc">Rich, warm sound</div></div>
+      <div class="brand-card"><span class="brand-icon">🎧</span><div class="brand-name">Sennheiser</div><div class="brand-desc">Studio precision</div></div>
+      <div class="brand-card"><span class="brand-icon">🎧</span><div class="brand-name">Audio-Technica</div><div class="brand-desc">Pro-grade clarity</div></div>
+      <div class="brand-card"><span class="brand-icon">🎧</span><div class="brand-name">JBL</div><div class="brand-desc">Bass-forward energy</div></div>
+      <div class="brand-card"><span class="brand-icon">🎧</span><div class="brand-name">Beyerdynamic</div><div class="brand-desc">German engineering</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section>
+  <div class="section-inner">
+    <div class="section-label">Why Choose Me</div>
+    <h2>The BK Audio Difference</h2>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">👂</div><h3>Expert Advice</h3><p>I listen to what you need — genre, budget, use case — and match you to the right pair.</p></div>
+      <div class="why-card"><div class="why-icon">🔊</div><h3>Hands-On Testing</h3><p>Every model in my inventory has been personally tested for sound quality and comfort.</p></div>
+      <div class="why-card"><div class="why-icon">🚀</div><h3>Fast Delivery</h3><p>Same-day dispatch on most orders. Your sound shouldn't wait.</p></div>
+      <div class="why-card"><div class="why-icon">🛡️</div><h3>Warranty Support</h3><p>Full manufacturer warranty on all products, with hassle-free after-sales support.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="game">
+  <div class="game-container">
+    <div class="game-header">
+      <div class="section-label">Mini Game</div>
+      <h2>Audio Word Scramble 🎧</h2>
+      <p>Unscramble the headphone &amp; audio terms before you run out of hints!</p>
+    </div>
+
+    <div class="scoreboard">
+      <div class="score-item"><span class="score-val" id="score-val">0</span><span class="score-label">Score</span></div>
+      <div class="score-item"><span class="score-val" id="round-val">1/10</span><span class="score-label">Round</span></div>
+      <div class="score-item"><span class="score-val" id="hints-val">3</span><span class="score-label">Hints Left</span></div>
+    </div>
+
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar" style="width:10%"></div></div>
+
+    <div id="game-play">
+      <div class="word-card">
+        <div class="scrambled-word" id="scrambled-display">??????</div>
+        <div class="word-hint" id="word-hint-display">&nbsp;</div>
+      </div>
+
+      <div class="input-area">
+        <input type="text" id="game-input" placeholder="TYPE YOUR ANSWER" autocomplete="off" autocorrect="off" spellcheck="false" />
+      </div>
+
+      <div class="game-btns">
+        <button id="btn-hint">💡 Hint</button>
+        <button id="btn-submit">Submit ↵</button>
+        <button id="btn-next">Next →</button>
+        <button id="btn-scramble">🔀 Re-scramble</button>
+      </div>
+
+      <div id="feedback"></div>
+    </div>
+
+    <div class="game-over" id="game-over">
+      <div class="section-label">Game Over</div>
+      <div class="big-score" id="final-score">0</div>
+      <p id="final-msg">Thanks for playing!</p>
+      <button id="btn-restart">🔁 Play Again</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-card">
+      <div class="section-label">Get In Touch</div>
+      <h2>Ready to find your sound?</h2>
+      <p>Whether you're a casual listener or a serious audiophile, I'm here to help you discover the perfect headphones.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:wenjia78@yahoo.com.sg">✉️ Email Me</a>
+        <a class="contact-link" href="#">📱 WhatsApp</a>
+        <a class="contact-link" href="#">🛒 Shop Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Boon Kar · BK Audio</span>
+  <span>Made with 🎧 &amp; code</span>
+</footer>
+
+<!-- GAME SCRIPT -->
+<script>
+(function () {
+  "use strict";
+
+  const WORDS = [
+    { word: "HEADPHONE",   hint: "Over-ear or on-ear audio device worn on your head" },
+    { word: "BASS",        hint: "Low-frequency sound, felt as much as heard" },
+    { word: "TREBLE",      hint: "High-frequency audio range — cymbals, highs" },
+    { word: "WIRELESS",    hint: "No cables needed — connects via Bluetooth" },
+    { word: "AMPLIFIER",   hint: "Device that boosts the audio signal" },
+    { word: "DRIVER",      hint: "The tiny speaker unit inside a headphone cup" },
+    { word: "IMPEDANCE",   hint: "Resistance measured in Ohms — affects volume" },
+    { word: "FREQUENCY",   hint: "Rate of sound wave cycles per second (Hz)" },
+    { word: "DECIBEL",     hint: "Unit used to measure sound level" },
+    { word: "EARCUP",      hint: "The cushioned enclosure that covers your ear" },
+    { word: "BALANCED",    hint: "Audio connection with reduced noise/interference" },
+    { word: "SURROUND",    hint: "Multi-directional audio for immersive experience" },
+  ];
+
+  const TOTAL = 10;
+  let queue = [], current = null, score = 0, round = 0, hintsLeft = 3, hintUsed = false;
+
+  // Elements
+  const scrambledDisplay = document.getElementById("scrambled-display");
+  const hintDisplay      = document.getElementById("word-hint-display");
+  const gameInput        = document.getElementById("game-input");
+  const feedback         = document.getElementById("feedback");
+  const scoreVal         = document.getElementById("score-val");
+  const roundVal         = document.getElementById("round-val");
+  const hintsVal         = document.getElementById("hints-val");
+  const progressBar      = document.getElementById("progress-bar");
+  const gamePlay         = document.getElementById("game-play");
+  const gameOver         = document.getElementById("game-over");
+  const finalScore       = document.getElementById("final-score");
+  const finalMsg         = document.getElementById("final-msg");
+  const btnSubmit        = document.getElementById("btn-submit");
+  const btnHint          = document.getElementById("btn-hint");
+  const btnNext          = document.getElementById("btn-next");
+  const btnScramble      = document.getElementById("btn-scramble");
+  const btnRestart       = document.getElementById("btn-restart");
+
+  function shuffle(str) {
+    const arr = str.split("");
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    const result = arr.join("");
+    // Avoid returning the same word
+    return result === str ? shuffle(str) : result;
+  }
+
+  function buildQueue() {
+    const pool = [...WORDS].sort(() => Math.random() - 0.5);
+    return pool.slice(0, TOTAL);
+  }
+
+  function setFeedback(msg, type) {
+    feedback.textContent = msg;
+    feedback.className = type || "";
+  }
+
+  function loadWord() {
+    hintUsed = false;
+    current = queue[round];
+    const scrambled = shuffle(current.word);
+    scrambledDisplay.textContent = scrambled;
+    hintDisplay.innerHTML = "&nbsp;";
+    gameInput.value = "";
+    gameInput.className = "";
+    gameInput.disabled = false;
+    gameInput.focus();
+    setFeedback("", "");
+    roundVal.textContent = `${round + 1}/${TOTAL}`;
+    progressBar.style.width = `${((round + 1) / TOTAL) * 100}%`;
+    hintsVal.textContent = hintsLeft;
+  }
+
+  function showGameOver() {
+    gamePlay.style.display = "none";
+    gameOver.style.display = "block";
+    finalScore.textContent = score;
+    const pct = Math.round((score / TOTAL) * 100);
+    if (pct === 100) finalMsg.textContent = "🏆 Perfect! You're a true audio expert!";
+    else if (pct >= 70) finalMsg.textContent = "🎧 Great job! You really know your audio.";
+    else if (pct >= 40) finalMsg.textContent = "👍 Not bad! Keep listening and learning.";
+    else finalMsg.textContent = "🎵 Keep practising — sound wisdom takes time!";
+  }
+
+  function submitAnswer() {
+    if (!current) return;
+    const answer = gameInput.value.trim().toUpperCase();
+    if (!answer) { setFeedback("Type something first!", ""); return; }
+
+    if (answer === current.word) {
+      const pts = hintUsed ? 1 : 2;
+      score += pts;
+      scoreVal.textContent = score;
+      gameInput.className = "correct";
+      setFeedback(`✅ Correct! +${pts} point${pts > 1 ? "s" : ""}`, "correct");
+      gameInput.disabled = true;
+      setTimeout(advanceRound, 900);
+    } else {
+      gameInput.className = "wrong";
+      setFeedback("❌ Not quite — try again!", "wrong");
+      setTimeout(() => { gameInput.className = ""; }, 600);
+    }
+  }
+
+  function advanceRound() {
+    round++;
+    if (round >= TOTAL) { showGameOver(); return; }
+    loadWord();
+  }
+
+  function useHint() {
+    if (hintsLeft <= 0) { setFeedback("No hints left!", "wrong"); return; }
+    if (hintUsed) { setFeedback("Hint already shown for this word.", "hint"); return; }
+    hintsLeft--;
+    hintUsed = true;
+    hintsVal.textContent = hintsLeft;
+    hintDisplay.innerHTML = `<span class="hint-text">💡 ${current.hint}</span>`;
+    setFeedback("Hint revealed! Answer is worth 1 point.", "hint");
+  }
+
+  function startGame() {
+    queue = buildQueue();
+    score = 0; round = 0; hintsLeft = 3; hintUsed = false;
+    scoreVal.textContent = 0;
+    hintsVal.textContent = 3;
+    gamePlay.style.display = "block";
+    gameOver.style.display = "none";
+    loadWord();
+  }
+
+  // Events
+  btnSubmit.addEventListener("click", submitAnswer);
+  btnHint.addEventListener("click", useHint);
+  btnNext.addEventListener("click", advanceRound);
+  btnScramble.addEventListener("click", () => {
+    if (!current) return;
+    scrambledDisplay.textContent = shuffle(current.word);
+  });
+  btnRestart.addEventListener("click", startGame);
+  gameInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") submitAnswer();
+  });
+
+  // Kick off
+  startGame();
+})();
+</script>
+
+</body>
+</html>
